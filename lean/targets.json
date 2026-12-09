@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233636-998B-VanHerstraetenPhotonAdditionCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Appendix D compares adding $k$ photons to each mode of a two-mode squeezed vacuum with adding one photon to each mode. For an integer $k\\ge 2$, consider real coefficients $c_{-1}^{(kk)},c_0^{(kk)},c_1^{(kk)},\\ldots$ with $c_{-1}^{(kk)}=1$ that satisfy\n\n$$\\binom{n+k+1}{k}^{2}=\\sum_{i=0}^{n+1}c_{n-i}^{(kk)}(i+1)^2\\qquad(n\\in\\mathbb{N}).$$\n\nProve that for every $k\\ge 2$ such coefficients exist, and that every sequence satisfying the expansion has $c_n^{(kk)}\\ge 0$ for every $n\\in\\mathbb{N}$.",
+          "title": "Van Herstraeten–Cerf–Guha–Gagatsos conjecture on nonnegative photon-addition coefficients",
+          "value": "Nonnegativity supplies the entrywise sign condition for the specific column-stochastic matrix $D$ in Appendix D. The authors use this matrix to obtain $\\hat{\\sigma}^{k,k}\\prec\\hat{\\sigma}^{1,1}$."
+        },
+        "zh": {
+          "statement": "附录 D 比较对双模压缩真空的每个模式各添加 $k$ 个光子与各添加一个光子的情形。对整数 $k\\ge 2$，考虑实系数 $c_{-1}^{(kk)},c_0^{(kk)},c_1^{(kk)},\\ldots$，令 $c_{-1}^{(kk)}=1$，并要求它们满足\n\n$$\\binom{n+k+1}{k}^{2}=\\sum_{i=0}^{n+1}c_{n-i}^{(kk)}(i+1)^2\\qquad(n\\in\\mathbb{N}).$$\n\n证明对每个 $k\\ge 2$，满足该展开式的系数序列存在，且每个这样的序列对所有 $n\\in\\mathbb{N}$ 都有 $c_n^{(kk)}\\ge 0$。",
+          "title": "Van Herstraeten、Cerf、Guha 与 Gagatsos 的光子添加系数非负性猜想",
+          "value": "系数非负性给出附录 D 所构造的列随机矩阵 $D$ 的逐项符号条件。作者由该矩阵导出主序关系 $\\hat{\\sigma}^{k,k}\\prec\\hat{\\sigma}^{1,1}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zacharie Van Herstraeten",
+          "Nicolas J. Cerf",
+          "Saikat Guha",
+          "Christos N. Gagatsos"
+        ],
+        "locator": "arXiv:2312.02066v2, Appendix D, p. 15, final paragraph conjecturing the non-negativity of Eq. (D11). Eq. (D4) on p. 14 gives the coefficient expansion, and Eq. (D9) on p. 15 fixes its index −1 term.",
+        "path": "README.md",
+        "prior_credit": "The paper gives closed forms in Eqs. (D12)–(D14) for k = 2, 3, 4 and reports verifying nonnegativity and the expansion through k = 8. The final paragraph of Appendix D conjectures nonnegativity for every k ≥ 2.",
+        "revision": "b7d355356785fbe3b2a1e0017c6aea6e6b1052a1",
+        "sha256": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca"
+      },
+      "state": "preparing",
+      "target_digest": "2a7c68808fa630b04ab152047e387b3fffb2b82278fbaffbe66ef7530cef9892"
+    }
+  }
 }
