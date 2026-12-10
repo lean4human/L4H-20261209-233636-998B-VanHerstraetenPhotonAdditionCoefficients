@@ -24,6 +24,30 @@
           "value": "系数非负性给出附录 D 所构造的列随机矩阵 $D$ 的逐项符号条件。作者由该矩阵导出主序关系 $\\hat{\\sigma}^{k,k}\\prec\\hat{\\sigma}^{1,1}$。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k=2 and n=0. At n=0 the equation reads (k+1)² = c(0)+4. The coefficient index at i=n is zero and the assigned index −1 supplies the term at i=n+1.",
+        "correspondence": {
+          "conclusion": "For each admitted k a sequence exists, and every real sequence with the stated expansion is nonnegative at every natural index.",
+          "correspondence": "The sum over Finset.range (n+1) includes i=0 through n, where n−i is a natural number. The final paper summand at i=n+1 equals (n+2)² by (D9).",
+          "definitions": "The Lean sequence is the real coefficient sequence from index zero onward. The index −1 value of one is incorporated into the separate addend (n+2)².",
+          "hypotheses": "The photon count k is a natural at least two. For fixed k, one real sequence satisfies (D4) for every n starting at zero.",
+          "reviewer": "site-review-Se2zYotXiCW-L-1GjgrbnDPhYV31zvQ6ZMDGoAmHPgQ",
+          "scope": "The coefficient claim covers all k at least two. The authors use it to prove their matrix D column-stochastic and infer the reduced-state majorization sigma^{k,k} ≺ sigma^{1,1}.",
+          "source_statement": "Appendix D of arXiv:2312.02066v2 defines the sequence by (D4) and (D9), identifies its coefficients in (D10)–(D11), and conjectures their nonnegativity in the final paragraph on p. 15."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses natural binomial coefficients, real arithmetic and order, and finite sums. The proof candidate imports Target and cites the upstream declaration for both conjuncts.",
+        "domains": "The photon count k and the retained indices n and i are natural numbers. The binomial coefficient is computed in the naturals and cast to the reals for the expansion.",
+        "evidence": {
+          "audit_sha256": "df10c562893b0919b15e9f4259f43a58e045b9c13342f46e565041ad29b6574b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "341c5fdf16ce05e0f5ef764329edbf0efb6645dcfe530f3c3a15a504c8e0d00b"
+        },
+        "nonvacuity": "The explicit existence conjunct supplies a sequence for each k, as justified in the paper by (D10). The factor at i=0 is one, so the equations determine the sequence successively.",
+        "preparer": "site-publication-b7d355356785fbe3b2a1e0017c6aea6e6b1052a1",
+        "reviewer": "site-review-Se2zYotXiCW-L-1GjgrbnDPhYV31zvQ6ZMDGoAmHPgQ",
+        "source_sha256": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca",
+        "target_digest": "2a7c68808fa630b04ab152047e387b3fffb2b82278fbaffbe66ef7530cef9892"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -37,7 +61,7 @@
         "revision": "b7d355356785fbe3b2a1e0017c6aea6e6b1052a1",
         "sha256": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2a7c68808fa630b04ab152047e387b3fffb2b82278fbaffbe66ef7530cef9892"
     }
   }
