@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\\binom{n+k+1}{k}^{2}=\\sum_{i=0}^{n+1}c_{n-i}^{(kk)}(i+1)^2\\qquad(n\\in\\mathbb{N}).$$",
+      "id": "expansion",
+      "lean_fragment": "∀ n : ℕ, (((n + k + 1).choose k : ℕ) : ℝ) ^ 2 =\n    ∑ i ∈ Finset.range (n + 1), c (n - i) * ((i : ℝ) + 1) ^ 2 + ((n : ℝ) + 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $c_{-1}^{(kk)}=1$ that satisfy",
+      "id": "index-minus-one",
+      "lean_fragment": "* ((i : ℝ) + 1) ^ 2 + ((n : ℝ) + 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $k\\ge 2$ such coefficients exist",
+      "id": "existence",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →\n    (∃ c : ℕ → ℝ, photonAddedCoefficientExpansion k c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that every sequence satisfying the expansion has $c_n^{(kk)}\\ge 0$ for every $n\\in\\mathbb{N}$.",
+      "id": "nonnegativity",
+      "lean_fragment": "∀ c : ℕ → ℝ, photonAddedCoefficientExpansion k c → ∀ n : ℕ, 0 ≤ c n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7d355356785fbe3b2a1e0017c6aea6e6b1052a1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the normalized convolution as finite identities and asserts existence and nonnegativity of the real coefficients for every photon count k at least two.",
+      "credit": "Van Herstraeten, Cerf, Guha and Gagatsos state the conjecture at the end of Appendix D of arXiv:2312.02066v2 and verify k through eight. The later TrureTuring result proves the coefficient statement.",
+      "motivation": "Nonnegative coefficients give the entrywise sign condition for the matrix D of Appendix D. Its columns sum to one, so the authors obtain that the one-photon-per-mode state majorizes the k-photon-per-mode state.",
+      "statement": "Appendix D compares adding $k$ photons to each mode of a two-mode squeezed vacuum with adding one photon to each mode. For an integer $k\\ge 2$, consider real coefficients $c_{-1}^{(kk)},c_0^{(kk)},c_1^{(kk)},\\ldots$ with $c_{-1}^{(kk)}=1$ that satisfy\n\n$$\\binom{n+k+1}{k}^{2}=\\sum_{i=0}^{n+1}c_{n-i}^{(kk)}(i+1)^2\\qquad(n\\in\\mathbb{N}).$$\n\nProve that for every $k\\ge 2$ such coefficients exist, and that every sequence satisfying the expansion has $c_n^{(kk)}\\ge 0$ for every $n\\in\\mathbb{N}$.",
+      "title": "Van Herstraeten–Cerf–Guha–Gagatsos conjecture on nonnegative photon-addition coefficients"
+    },
+    "zh": {
+      "contribution": "Lean 命题以有限和等式表示带归一化项的卷积，要求每个光子数对应的同一实数序列满足所有等式，并断言该序列存在且各项非负。",
+      "credit": "Van Herstraeten、Cerf、Guha 与 Gagatsos 在 arXiv:2312.02066v2 附录 D 末段提出猜想，并核实 2 至 8 个光子的情形。后来的 TrureTuring 声明证明了该系数命题。",
+      "motivation": "系数非负给出附录 D 所构造矩阵 D 的逐项符号条件。该矩阵的每列之和为一，因此作者可推出各加一个光子的态主序于各加 k 个光子的态。",
+      "statement": "附录 D 比较对双模压缩真空的每个模式各添加 $k$ 个光子与各添加一个光子的情形。对整数 $k\\ge 2$，考虑实系数 $c_{-1}^{(kk)},c_0^{(kk)},c_1^{(kk)},\\ldots$，令 $c_{-1}^{(kk)}=1$，并要求它们满足\n\n$$\\binom{n+k+1}{k}^{2}=\\sum_{i=0}^{n+1}c_{n-i}^{(kk)}(i+1)^2\\qquad(n\\in\\mathbb{N}).$$\n\n证明对每个 $k\\ge 2$，满足该展开式的系数序列存在，且每个这样的序列对所有 $n\\in\\mathbb{N}$ 都有 $c_n^{(kk)}\\ge 0$。",
+      "title": "Van Herstraeten、Cerf、Guha 与 Gagatsos 的光子添加系数非负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233636-998B-VanHerstraetenPhotonAdditionCoefficients",
+  "review_scope": {
+    "boundary_cases": "The target includes k=2 and n=0. At n=0 the equation reads (k+1)² = c(0)+4. The coefficient index at i=n is zero and the assigned index −1 supplies the term at i=n+1.",
+    "correspondence": {
+      "conclusion": "For each admitted k a sequence exists, and every real sequence with the stated expansion is nonnegative at every natural index.",
+      "correspondence": "The sum over Finset.range (n+1) includes i=0 through n, where n−i is a natural number. The final paper summand at i=n+1 equals (n+2)² by (D9).",
+      "definitions": "The Lean sequence is the real coefficient sequence from index zero onward. The index −1 value of one is incorporated into the separate addend (n+2)².",
+      "hypotheses": "The photon count k is a natural at least two. For fixed k, one real sequence satisfies (D4) for every n starting at zero.",
+      "reviewer": "site-review-Se2zYotXiCW-L-1GjgrbnDPhYV31zvQ6ZMDGoAmHPgQ",
+      "scope": "The coefficient claim covers all k at least two. The authors use it to prove their matrix D column-stochastic and infer the reduced-state majorization sigma^{k,k} ≺ sigma^{1,1}.",
+      "source_statement": "Appendix D of arXiv:2312.02066v2 defines the sequence by (D4) and (D9), identifies its coefficients in (D10)–(D11), and conjectures their nonnegativity in the final paragraph on p. 15."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses natural binomial coefficients, real arithmetic and order, and finite sums. The proof candidate imports Target and cites the upstream declaration for both conjuncts.",
+    "domains": "The photon count k and the retained indices n and i are natural numbers. The binomial coefficient is computed in the naturals and cast to the reals for the expansion.",
+    "nonvacuity": "The explicit existence conjunct supplies a sequence for each k, as justified in the paper by (D10). The factor at i=0 is one, so the equations determine the sequence successively.",
+    "preparer": "site-publication-b7d355356785fbe3b2a1e0017c6aea6e6b1052a1",
+    "reviewer": "site-review-Se2zYotXiCW-L-1GjgrbnDPhYV31zvQ6ZMDGoAmHPgQ",
+    "source_sha256": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca",
+    "target_digest": "2a7c68808fa630b04ab152047e387b3fffb2b82278fbaffbe66ef7530cef9892"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zacharie Van Herstraeten",
+      "Nicolas J. Cerf",
+      "Saikat Guha",
+      "Christos N. Gagatsos"
+    ],
+    "locator": "arXiv:2312.02066v2, Appendix D, p. 15, final paragraph conjecturing the non-negativity of Eq. (D11). Eq. (D4) on p. 14 gives the coefficient expansion, and Eq. (D9) on p. 15 fixes its index −1 term.",
+    "path": "README.md",
+    "prior_credit": "The paper gives closed forms in Eqs. (D12)–(D14) for k = 2, 3, 4 and reports verifying nonnegativity and the expansion through k = 8. The final paragraph of Appendix D conjectures nonnegativity for every k ≥ 2.",
+    "revision": "b7d355356785fbe3b2a1e0017c6aea6e6b1052a1",
+    "sha256": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca"
+  },
+  "source_digest": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca",
+  "sources": {
+    "README.md": {
+      "sha256": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Appendix D, Eq. (D4), with the index −1 term from Eq. (D9) written separately. -/\ndef photonAddedCoefficientExpansion (k : ℕ) (c : ℕ → ℝ) : Prop :=\n  ∀ n : ℕ, (((n + k + 1).choose k : ℕ) : ℝ) ^ 2 =\n    ∑ i ∈ Finset.range (n + 1), c (n - i) * ((i : ℝ) + 1) ^ 2 + ((n : ℝ) + 2) ^ 2\n\n/-- The photon-addition coefficients exist and are nonnegative for every k ≥ 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k →\n    (∃ c : ℕ → ℝ, photonAddedCoefficientExpansion k c) ∧\n      ∀ c : ℕ → ℝ, photonAddedCoefficientExpansion k c → ∀ n : ℕ, 0 ≤ c n\n",
+    "state": "preparing",
+    "target_digest": "2a7c68808fa630b04ab152047e387b3fffb2b82278fbaffbe66ef7530cef9892"
+  },
+  "target_id": "proposition"
+}

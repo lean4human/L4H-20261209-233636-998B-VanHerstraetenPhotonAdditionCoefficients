@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range retains both i=0 and i=n. Every retained index n−i is nonnegative, so natural subtraction agrees with the paper’s index.",
+      "clause": "expansion",
+      "conclusion": "The two sides of (D4) agree for every natural n. Lean writes the summand at i=n+1 as a separate real square.",
+      "definitions": "Equation (D4) uses the square of the binomial with upper argument n+k+1 and lower argument k. Each summand is weighted by the real square of i+1.",
+      "dependencies": "The expression uses natural binomial coefficients cast to the reals, real multiplication and powers, and a finite sum over a natural range.",
+      "hypotheses": "The same real sequence supplies coefficients to all equations, with its additional index −1 fixed by (D9).",
+      "nonvacuity": "At n=0 the range contains i=0 and the separate i=1 term contributes four, so the equation constrains c at zero.",
+      "quantifiers": "After k and c have been fixed, the expansion is required for every natural n.",
+      "scope_and_credit": "Equation (D4) is the coefficient expansion of Van Herstraeten, Cerf, Guha and Gagatsos. Their (D7) uses it in the state comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the fixed contribution is (0+2)². The same boundary index −1 occurs at the last summand for every n.",
+      "clause": "index-minus-one",
+      "conclusion": "The last paper summand is exactly 1 times (n+2)², which is the explicit last addend in the frozen Lean expression.",
+      "definitions": "Equation (D9) assigns the value one at index −1. The Lean sequence begins at zero and the assigned value is built into the expansion.",
+      "dependencies": "The correspondence follows by isolating the last summand of (D4) and substituting the normalization from (D9).",
+      "hypotheses": "In the paper’s sum the unique occurrence of n−i=−1 is at i=n+1, where i+1 equals n+2.",
+      "nonvacuity": "Extend any Lean sequence to the paper’s indices by assigning one at −1. Restricting back to the naturals recovers the sequence.",
+      "quantifiers": "For every admissible k, the prescribed coefficient is one at index −1 and contributes once in every equation indexed by n.",
+      "scope_and_credit": "The four paper authors prescribe the normalization in (D9). Its positivity follows directly from the assigned value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint k=2 is included, and the witness includes its coefficient at n=0. The paper prints the k=2 case in (D12).",
+      "clause": "existence",
+      "conclusion": "The first conjunct asserts existence of the sequence specified by the paper’s expansion for each allowed k.",
+      "definitions": "The witness gives the real coefficients from (D8) and (D10) at all natural indices, and (D9) supplies the prior index.",
+      "dependencies": "Coefficient extraction in (D8) gives the convolution (D4). Lean expresses that convolution via finite identities on a real sequence.",
+      "hypotheses": "The admissible photon count is an integer at least two. One witness must satisfy the expansion simultaneously for all natural n.",
+      "nonvacuity": "Both normalizing series converge near zero and have constant term one. The Taylor series of their quotient Nkk/N11, with the constant term removed and divided by the series variable, gives the coefficients of (D10).",
+      "quantifiers": "Every natural k at least two has a real sequence satisfying the entire family of equations. The witness may depend on k.",
+      "scope_and_credit": "The authors state existence after (D10). The fixed TrureTuring declaration covers this conjunct together with the conjectured sign condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes n=0 and allows equality. At index −1 the fixed coefficient from (D9) is already positive.",
+      "clause": "nonnegativity",
+      "conclusion": "The weak inequality 0 ≤ c n is the nonnegativity of (D11) conjectured in the final paragraph of Appendix D.",
+      "definitions": "The coefficient c n denotes the paper’s c_n^{(kk)} with k fixed. The expansion at n determines c n from the earlier coefficients because the factor at i=0 is one.",
+      "dependencies": "The sign statement uses real order and the expansion. The physical squeezing parameter enters the matrix interpretation through (D7)–(D8).",
+      "hypotheses": "Take natural k with 2 ≤ k and a real sequence satisfying every equation (D4) under the fixed normalization (D9).",
+      "nonvacuity": "The existence conjunct supplies a sequence for each allowed k. The i=0 summand isolates c n in each equation, so every witness agrees with the coefficients of (D10).",
+      "quantifiers": "Under the outer quantifier on k, every real sequence satisfying the expansion has the sign property at every natural index.",
+      "scope_and_credit": "The authors print (D12)–(D14) for k=2,3,4 and verify k through eight. The fixed TrureTuring result covers the general statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "341c5fdf16ce05e0f5ef764329edbf0efb6645dcfe530f3c3a15a504c8e0d00b",
+  "repository": "lean4human/L4H-20261209-233636-998B-VanHerstraetenPhotonAdditionCoefficients",
+  "reviewer_operation": "site-review-Se2zYotXiCW-L-1GjgrbnDPhYV31zvQ6ZMDGoAmHPgQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions preserve (D4) for one real sequence for all natural n, the index −1 normalization of (D9), existence from (D10), and the weak sign conjecture from (D11) for every k≥2 on p. 15. The coefficient of c n in (D4) is one, which ties every expansion witness to the paper’s specified coefficients. The fixed index −1 is positive by its assigned value. Column-stochasticity of the particular matrix and the state comparison follow by the authors’ derivation.",
+  "source_digest": "2489d389f8d31c8587f2a2adcd1dfd83ff827a5a2011574e676ff5942ea7deca",
+  "target_id": "proposition"
+}
